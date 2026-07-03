@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}Certificates{% endblock %}
+
+{% block content %}
+
+<section class="page-title">
+
+    <h1>My Certificates</h1>
+
+    <p>
+        Professional certifications, workshops and achievements that
+        strengthen my technical knowledge.
+    </p>
+
+</section>
+
+<section class="certificate-grid">
+
+    {% for certificate in certificates %}
+
+    <div class="certificate-card">
+
+        <img src="{{ certificate.certificate_image.url }}"
+             alt="{{ certificate.certificate_name }}">
+
+        <div class="certificate-content">
+
+            <h3>{{ certificate.certificate_name }}</h3>
+
+            <p>
+                <strong>Issued By :</strong>
+                {{ certificate.organization }}
+            </p>
+
+        </div>
+
+    </div>
+
+    {% empty %}
+
+    <div class="certificate-card">
+
+        <div class="certificate-content">
+
+            <h3>No Certificates Added</h3>
+
+            <p>
+                Certificates will appear here after adding them in
+                Django Admin.
+            </p>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</section>
+
+{% endblock %}

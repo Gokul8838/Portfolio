@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block title %}Skills{% endblock %}
+
+{% block content %}
+
+<section class="page-title">
+
+    <h1>My Skills</h1>
+
+    <p>
+        Technologies and tools that I use for developing web applications,
+        AI solutions and software projects.
+    </p>
+
+</section>
+
+<section class="skills-grid">
+
+    {% for category in categories %}
+
+    <div class="skill-category">
+
+        <h2>{{ category }}</h2>
+
+        {% for skill in skills %}
+
+            {% if skill.category == category %}
+
+            <div class="skill-box">
+
+                <h3>{{ skill.skillname }}</h3>
+
+            </div>
+
+            {% endif %}
+
+        {% endfor %}
+
+    </div>
+
+    {% empty %}
+
+    <div class="skill-category">
+
+        <h2>No Skills Added</h2>
+
+    </div>
+
+    {% endfor %}
+
+</section>
+
+{% endblock %}

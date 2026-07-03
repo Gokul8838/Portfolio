@@ -1,0 +1,129 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About{% endblock %}
+
+{% block content %}
+
+<section class="page-title">
+
+    <h1>About Me</h1>
+
+    <p>
+        Know more about my background, skills and career.
+    </p>
+
+</section>
+
+<section class="about-container">
+
+    <div class="about-image">
+
+        {% if profile.profile_image %}
+            <img src="{{ profile.profile_image.url }}" alt="{{ profile.name }}">
+        {% else %}
+            <img src="{% static 'images/profile.jpg' %}" alt="Profile">
+        {% endif %}
+
+    </div>
+
+    <div class="about-content">
+
+        <h2>
+            {{ profile.name }}
+        </h2>
+
+        <h3 class="text-primary mb-3">
+            {{ profile.designation }}
+        </h3>
+
+        <p>
+            {{ profile.about }}
+        </p>
+
+        <div class="about-info">
+
+            <p>
+                <strong>Email :</strong>
+                {{ profile.email }}
+            </p>
+
+            <p>
+                <strong>Phone :</strong>
+                {{ profile.phoone }}
+            </p>
+
+            <p>
+                <strong>Address :</strong>
+                {{ profile.address }}
+            </p>
+
+            {% if profile.github %}
+            <p>
+                <strong>GitHub :</strong>
+                <a href="{{ profile.github }}" target="_blank">
+                    {{ profile.github }}
+                </a>
+            </p>
+            {% endif %}
+
+            {% if profile.linkedin %}
+            <p>
+                <strong>LinkedIn :</strong>
+                <a href="{{ profile.linkedin }}" target="_blank">
+                    {{ profile.linkedin }}
+                </a>
+            </p>
+            {% endif %}
+
+        </div>
+
+        <div class="hero-buttons mt-4">
+
+            <a href="{% url 'projects' %}" class="btn">
+
+                View Projects
+
+            </a>
+
+            <a href="{% url 'contact' %}" class="btn btn-outline">
+
+                Hire Me
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="stats-section">
+
+    <div class="stat-card">
+
+        <h2>{{ total_projects }}</h2>
+
+        <p>Projects Completed</p>
+
+    </div>
+
+    <div class="stat-card">
+
+        <h2>{{ total_skills }}</h2>
+
+        <p>Technical Skills</p>
+
+    </div>
+
+    <div class="stat-card">
+
+        <h2>{{ total_certificates }}</h2>
+
+        <p>Certificates</p>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact{% endblock %}
+
+{% block content %}
+
+<section class="page-title">
+
+    <h1>Contact Me</h1>
+
+    <p>
+        Feel free to contact me for internships, jobs,
+        freelance work or collaborations.
+    </p>
+
+</section>
+
+<section class="contact-wrapper">
+
+    <div class="contact-info">
+
+        <h2>Get In Touch</h2>
+
+        <div class="contact-item">
+
+            <h3>📧 Email</h3>
+
+            <p>{{ profile.email }}</p>
+
+        </div>
+
+        <div class="contact-item">
+
+            <h3>📞 Phone</h3>
+
+            <p>{{ profile.phoone }}</p>
+
+        </div>
+
+        <div class="contact-item">
+
+            <h3>📍 Address</h3>
+
+            <p>{{ profile.address }}</p>
+
+        </div>
+
+        <div class="social-links">
+
+            {% if profile.github %}
+            <a href="{{ profile.github }}" target="_blank" class="btn">
+                GitHub
+            </a>
+            {% endif %}
+
+            {% if profile.linkedin %}
+            <a href="{{ profile.linkedin }}" target="_blank" class="btn btn-outline">
+                LinkedIn
+            </a>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <div class="contact-form">
+
+        <h2>Send Message</h2>
+
+        {% if success %}
+        <div class="success-message">
+            {{ success }}
+        </div>
+        {% endif %}
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <input type="text"
+                   name="name"
+                   placeholder="Your Name"
+                   required>
+
+            <input type="email"
+                   name="email"
+                   placeholder="Your Email"
+                   required>
+
+            <input type="text"
+                   name="subject"
+                   placeholder="Subject"
+                   required>
+
+            <textarea name="message"
+                      rows="6"
+                      placeholder="Write your message..."
+                      required></textarea>
+
+            <button type="submit" class="btn">
+
+                Send Message
+
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block title %}Resume{% endblock %}
+
+{% block content %}
+
+<section class="page-title">
+
+    <h1>My Resume</h1>
+
+    <p>
+        Download my latest resume to know more about my education,
+        technical skills, projects and achievements.
+    </p>
+
+</section>
+
+<section class="resume-section">
+
+    <div class="resume-card">
+
+        <div class="resume-icon">
+
+            📄
+
+        </div>
+
+        <h2>Professional Resume</h2>
+
+        <p>
+
+            My resume includes my education, technical skills,
+            certifications, internships and projects developed
+            using Python, Django, Artificial Intelligence,
+            Machine Learning and Deep Learning.
+
+        </p>
+
+        {% if resume %}
+
+        <a href="{{ resume.resume.url }}"
+           class="btn"
+           download>
+
+            Download Resume
+
+        </a>
+
+        {% else %}
+
+        <p>
+
+            Resume has not been uploaded yet.
+
+        </p>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

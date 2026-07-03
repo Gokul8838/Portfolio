@@ -1,0 +1,240 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>
+            Hi, I'm {{ profile.name }}
+        </h1>
+
+        <h3>
+            {{ profile.designation }}
+        </h3>
+
+        <p>
+            {{ profile.about|truncatewords:35 }}
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="{% url 'projects' %}" class="btn">
+                View Projects
+            </a>
+
+            <a href="{% url 'contact' %}" class="btn btn-outline">
+                Contact Me
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="hero-image">
+
+        {% if profile.profile_image %}
+            <img src="{{ profile.profile_image.url }}" alt="{{ profile.name }}">
+        {% else %}
+            <img src="{% static 'images/profile.jpg' %}" alt="Profile">
+        {% endif %}
+
+    </div>
+
+</section>
+
+
+<!-- STATISTICS -->
+
+<section class="stats-section">
+
+    <div class="stat-card">
+        <h2>{{ total_projects }}</h2>
+        <p>Projects</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>{{ total_skills }}</h2>
+        <p>Skills</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>{{ total_certificates }}</h2>
+        <p>Certificates</p>
+    </div>
+
+</section>
+
+
+<!-- FEATURED PROJECTS -->
+
+<section class="featured-projects">
+
+    <h2 class="section-title">
+        Featured Projects
+    </h2>
+
+    {% for project in projects %}
+
+    <div class="project-card">
+
+        <h3>{{ project.title }}</h3>
+
+        <p>
+            {{ project.description }}
+        </p>
+
+        <div class="tech-list">
+
+            {% for tech in project.technologies.split %}
+            <span class="tech">
+                {{ tech }}
+            </span>
+            {% endfor %}
+
+        </div>
+
+        <br>
+
+        <span class="badge badge-blue">
+            {{ project.category }}
+        </span>
+
+        <span class="badge badge-green">
+            {{ project.status }}
+        </span>
+
+        <span class="badge badge-orange">
+            {{ project.duration }}
+        </span>
+
+    </div>
+
+    {% empty %}
+
+    <div class="project-card">
+
+        <h3>No Projects Added Yet</h3>
+
+    </div>
+
+    {% endfor %}
+
+</section>
+
+
+<!-- EXPLORE -->
+
+<section class="explore-section">
+
+    <h2 class="section-title">
+
+        Explore My Portfolio
+
+    </h2>
+
+    <a href="{% url 'about' %}" class="explore-card">
+
+        <div>
+
+            <h3>👨 About Me</h3>
+
+            <p>
+                Learn more about my background and career.
+            </p>
+
+        </div>
+
+        <span>→</span>
+
+    </a>
+
+    <a href="{% url 'skills' %}" class="explore-card">
+
+        <div>
+
+            <h3>💻 Skills</h3>
+
+            <p>
+                Programming languages and technologies.
+            </p>
+
+        </div>
+
+        <span>→</span>
+
+    </a>
+
+    <a href="{% url 'projects' %}" class="explore-card">
+
+        <div>
+
+            <h3>🚀 Projects</h3>
+
+            <p>
+                View my Django, AI and ML projects.
+            </p>
+
+        </div>
+
+        <span>→</span>
+
+    </a>
+
+    <a href="{% url 'certificates' %}" class="explore-card">
+
+        <div>
+
+            <h3>🏆 Certificates</h3>
+
+            <p>
+                Professional certifications and achievements.
+            </p>
+
+        </div>
+
+        <span>→</span>
+
+    </a>
+
+    <a href="{% url 'resume' %}" class="explore-card">
+
+        <div>
+
+            <h3>📄 Resume</h3>
+
+            <p>
+                Download my latest resume.
+            </p>
+
+        </div>
+
+        <span>→</span>
+
+    </a>
+
+    <a href="{% url 'contact' %}" class="explore-card">
+
+        <div>
+
+            <h3>📩 Contact</h3>
+
+            <p>
+                Let's connect and discuss opportunities.
+            </p>
+
+        </div>
+
+        <span>→</span>
+
+    </a>
+
+</section>
+
+{% endblock %}
