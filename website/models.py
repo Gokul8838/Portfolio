@@ -46,6 +46,7 @@ class Skill(models.Model):
         ('Database','Database'),
         ('Machine Learning','Machine Learning'),
         ('Tools','Tools'),
+        ('Frameworks', 'Frameworks')
     ]
 
     skillname=models.CharField(max_length=100)
